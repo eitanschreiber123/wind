@@ -1,103 +1,94 @@
+"use client"
+import React, {useState} from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Header from '../components/header'
 
-export default function Home() {
+// Next.js + Tailwind CSS + client components
+// Framer Motion, lucide-react etc can be added if needed.
+const images = [
+    "/first.png",
+    "/new.png",
+    "/trans.png",
+    "/height.png",
+    "/last.png"
+  ];
+export default function WindflowLanding() {
+  const [currentIndex, setIndex] = useState(0);
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen text-slate-900 antialiased" style={{display:'flex',width:'100vw',flexDirection:'column',alignItems:'center'}}>
+      <Header />
+      <div style={{backgroundImage: "url('/home_farm.jpg')",backgroundSize: "cover",backgroundPosition: "center",width:'100%',height:'300px',display:'flex',justifyContent:'center',alignItems:'center'}}>
+        <p style={{fontSize:'2em',fontWeight:'bold',margin:'0 20px'}}>We 'Synchronise the Wind' directly into the grid.</p>
+      </div>
+      <h1 style={{fontSize:'2em',fontWeight:'bold',textAlign:'center'}}>Windflow, modernizing wind farms</h1>
+      <p style={{fontSize:'2em',fontWeight:'bold',margin:'20px 0',textAlign:'center'}}>Upgrade wind farms, recycle the old, install the new.</p>
+      <p style={{margin:'0 20px'}}>Windflow specializes in end-to-end wind farm modernization: we responsibly recycle retired turbine components, reclaim materials at scale, and replace aging turbines with modern, higher-yield models — lowering lifecycle costs while boosting output and sustainability.</p>
+      <div className="p-4 bg-white rounded-lg shadow-lg" style={{display:'flex',flexDirection:'column',alignItems:'center',marginBottom:'20px'}}>
+        <strong style={{margin:'10px 50px'}}>Average output increase</strong>
+        <p style={{fontWeight: 'bold', fontSize: '1.5em',margin:'10px 50px'}}>+20–40%</p>
+      </div>
+      <h1 style={{fontSize:'2em',fontWeight:'bold'}}>Our Process</h1>
+      <div className="p-4 bg-white rounded-lg shadow-lg" style={{display:'flex',flexDirection:'column',alignItems:'center',marginBottom:'20px'}}>
+        <strong>End-to-end service</strong>
+        <p style={{fontWeight: 'bold', fontSize: '1.5em',margin:'10px 50px'}}>Assessment → Recycling → Install → Follow-up</p>
+      </div>
+      
+      <section className="flex flex-col items-center">
+      <div className="flex items-center relative w-[750px] h-[500px] overflow-hidden">
+        <button onClick={()=>setIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))}>
+          <ChevronLeft className="w-5 h-5" />
+        </button>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        {/* Slider container */}
+        <div className="w-[750px] h-[500px] overflow-hidden relative">
+          <div
+            className="flex transition-transform duration-500 ease-in-out"
+            style={{
+              transform: `translateX(-${currentIndex * 750}px)`,
+              width: `${images.length * 200}px`,
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            {images.map((src, i) => (
+              <div key={i} className="w-[750px] h-[500px] flex-shrink-0 relative">
+                <Image src={src} alt={`slide-${i}`} fill className="object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <button onClick={()=>setIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))}>
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      </div>
+      <div style={{display: 'flex',flexDirection:'column',alignItems:'center'}}>
+        {currentIndex == 1 ? <p style={{padding: '0 20px',width: '100vw',textAlign:'center'}}>2. we remove and recycle the turbines with our recycling partners, <Link href="/recycling">Learn more</Link>, then we replace them with our turbines</p>
+        : currentIndex == 4 ? <p style={{padding: '0 20px',width: '100vw',textAlign:'center'}}>5. we add even more turbines like the ones from <Link href="https://o-innovations.com/">owind</Link> and <Link href="https://vortexbladeless.com/">Vortex</Link> that take up less space</p>
+        : <p style={{padding: '0 20px',width: '100vw',textAlign:'center'}}>{currentIndex == 0 ? '1. we inspect the turbines and wind conditions and determine if our turbines would be a good fit' : currentIndex == 2 ? '3. we remove some turbines so that were taking up less space' : '4. we add smaller turbines in the middle so that were capturing more of available wind thus producing more energy while using less space'}</p>}
+      <div className="flex mt-3">
+        {images.map((_, d) => (
+          <div
+            key={d}
+            onClick={() => setIndex(d)}
+            style={{
+              margin: "10px",
+              borderRadius: "50px",
+              backgroundColor: d === currentIndex ? "lightgray" : "black",
+              width: "20px",
+              height: "20px",
+              cursor: "pointer",
+            }}
+          ></div>
+        ))}
+      </div>
+      </div>
+    </section>
+      <h1 style={{fontSize:'2em',fontWeight:'bold'}}>Our Turbine</h1>
+      <p style={{margin:'0 20px'}}>Proven mid-size turbine design for a wide range of applications. Our wind turbines are cost-effective, because they have a world-leading ratio of energy output to turbine weight, and they eliminate the need for power electronics.</p>
+      <Link href="/turbine">Learn more</Link>
+      <h1 style={{fontSize:'2em',fontWeight:'bold',textAlign:'center'}}>Does your wind farm need an upgrade</h1>
+      <Link href="/contact">Work with us</Link>
     </div>
   );
 }
